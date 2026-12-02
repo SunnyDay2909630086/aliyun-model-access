@@ -1,0 +1,23 @@
+package com.size.controller;
+
+import com.size.model.ChatRequest;
+import com.size.model.ChatResponseDto;
+import com.size.service.ChatService;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/chat")
+public class ChatController {
+
+    private final ChatService chatService;
+
+    public ChatController(ChatService chatService) {
+        this.chatService = chatService;
+    }
+
+    @PostMapping
+    public ChatResponseDto chat(@Valid @RequestBody ChatRequest request) {
+        return chatService.chat(request.message());
+    }
+}
